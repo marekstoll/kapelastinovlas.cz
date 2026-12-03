@@ -64,12 +64,37 @@ nav a:hover{color:#d40000}
   align-items:center;
 }
 
-.social-top img,
-.gallery-socials img,
-.footer-socials img{
+:is(.social-top,.gallery-socials,.footer-socials){
+  --social-icon-size:24px;
+}
+
+:is(.social-top,.gallery-socials,.footer-socials) > a{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 30px;
   width:30px;
   height:30px;
+  margin:0;
+}
+
+:is(.social-top,.gallery-socials,.footer-socials) img{
+  display:block;
+  flex-shrink:0;
+  width:var(--social-icon-size);
+  height:auto;
   object-fit:contain;
+}
+
+/* Equal visible width, accounting for transparent padding in the original PNGs. */
+:is(.social-top,.gallery-socials,.footer-socials) img[src$="/ig.png"]{
+  width:calc(var(--social-icon-size) * 1.391304);
+}
+:is(.social-top,.gallery-socials,.footer-socials) img[src$="/youtube.png"]{
+  width:calc(var(--social-icon-size) * 1.641026);
+}
+:is(.social-top,.gallery-socials,.footer-socials) img[src$="/spotify.png"]{
+  width:calc(var(--social-icon-size) * 1.043478);
 }
 
 /* ÚVOD */
@@ -187,6 +212,73 @@ h1,h2,h3,.btn{
 
 .btn:hover{background:#ff1515}
 
+/* DEBUTOVÝ SINGL: right of the introduction on desktop, below it on mobile. */
+.debut-single{
+  display:block;
+  position:relative;
+  isolation:isolate;
+  z-index:3;
+  width:min(270px,calc(100% - 48px));
+  margin:68px auto 0;
+  padding:22px 14px;
+  color:#fff5ee;
+  font-family:'Anton',sans-serif;
+  text-transform:uppercase;
+  text-align:center;
+  letter-spacing:2px;
+  line-height:1.15;
+  transform:rotate(-5deg);
+  text-shadow:0 2px 0 #380000,0 0 14px rgba(255,45,20,.75),0 0 40px rgba(212,0,0,.6);
+  transition:color .2s ease,text-shadow .2s ease;
+}
+
+.debut-single::before{
+  content:"";
+  position:absolute;
+  inset:-25px -18px;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse,rgba(212,0,0,.3),transparent 68%);
+  animation:debut-glow 3.2s ease-in-out infinite alternate;
+}
+
+.debut-single::after{
+  content:"";
+  display:block;
+  width:78%;
+  height:6px;
+  margin:14px auto 0;
+  background:#e00000;
+  box-shadow:0 0 16px rgba(255,0,0,.7);
+  clip-path:polygon(5% 0,100% 20%,94% 100%,0 75%);
+}
+
+.debut-single-label{display:block;font-size:32px;white-space:nowrap;}
+.debut-single-title{display:block;font-size:72px;color:#ff352c;letter-spacing:5px;}
+.debut-single:hover,.debut-single:focus-visible{
+  color:#fff;
+  text-shadow:0 2px 0 #380000,0 0 18px #ff2d14,0 0 48px rgba(212,0,0,.85);
+}
+
+@keyframes debut-glow{from{opacity:.5}to{opacity:1}}
+
+@media(min-width:1200px){
+  .debut-single{
+    position:absolute;
+    right:clamp(24px,4vw,86px);
+    bottom:58px;
+    width:clamp(190px,16vw,270px);
+    margin:0;
+  }
+  .debut-single-label{font-size:clamp(26px,2.1vw,36px);}
+  .debut-single-title{font-size:clamp(56px,4.5vw,80px);}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .debut-single{transition:none;}
+  .debut-single::before{animation:none;}
+}
+
 /* OBSAH */
 section{
   max-width:1180px;
@@ -291,11 +383,6 @@ section{
   display:flex;
   gap:18px;
   align-items:center;
-}
-
-.gallery-socials img{
-  width:40px;
-  height:40px;
 }
 
 .gallery-line{
@@ -527,9 +614,8 @@ nav{
   margin:0;
 }
 
-.social-top img{
-  width:24px;
-  height:24px;
+:is(.social-top,.gallery-socials,.footer-socials){
+  --social-icon-size:22px;
 }
 
   .hero{
@@ -752,7 +838,7 @@ nav{
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* Úpravy podle screenshotů: posun úvodu a optické srovnání ikon v patičce. */
+/* Posun úvodu a zarovnání sociálních odkazů v patičce. */
 @media (min-width:901px){
   .hero-inner{margin-top:-110px;}
 }
@@ -760,22 +846,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   align-items:center;
   margin-bottom:10px;
 }
-.footer-socials > a,
-.footer-socials > span{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex:0 0 30px;
-  width:30px;
-  height:30px;
-  margin:0;
-}
-.footer-socials img{display:block;}
-.footer-socials img[src$="/fb.png"]{
-  width:22px;
-  height:22px;
-}
-
 /* Jednorázové odhalení obsahu při posouvání. Bez JavaScriptu je vše viditelné. */
 .reveal-pending{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.65,.3,1)}
 .reveal-pending.is-revealed{opacity:1;transform:none}
