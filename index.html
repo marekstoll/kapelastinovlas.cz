@@ -146,7 +146,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
 
 <style id="stinovlas-inline-styles">
-
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 
@@ -1030,6 +1029,64 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   .gallery-grid img{transition:none}
 }
 
+/* Samostatná poslechová sekce pod galerií. */
+.listen-section{
+  padding:78px 40px 90px;
+  border-top:1px solid #292929;
+  text-align:center;
+  scroll-margin-top:96px;
+}
+.listen-section h2{
+  font-size:clamp(36px,5vw,62px);
+  line-height:1.22;
+  margin-bottom:24px;
+}
+.listen-section > .red-line{margin:0 auto;}
+.listen-platforms{
+  --listen-logo-size:210px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:clamp(40px,12vw,150px);
+  margin-top:42px;
+}
+.listen-platform{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  width:calc(var(--listen-logo-size) * 1.15);
+  height:calc(var(--listen-logo-size) * 1.15);
+  border-radius:12px;
+  overflow:hidden;
+  transition:transform .2s ease,filter .2s ease;
+}
+.listen-platform img{
+  display:block;
+  flex-shrink:0;
+  max-width:none;
+  height:auto;
+}
+/* Optical size uses the visible logo, excluding the source PNG's padding. */
+.listen-youtube img{width:calc(var(--listen-logo-size) * 1.641026);}
+.listen-spotify img{width:calc(var(--listen-logo-size) * 1.043478);}
+.listen-platform:hover,.listen-platform:focus-visible{transform:translateY(-5px);}
+.listen-youtube:hover,.listen-youtube:focus-visible{filter:drop-shadow(0 0 12px rgba(255,0,0,.35));}
+.listen-spotify:hover,.listen-spotify:focus-visible{filter:drop-shadow(0 0 12px rgba(30,215,96,.3));}
+@media(max-width:900px){
+  .listen-section{padding:60px 22px 65px;scroll-margin-top:20px;}
+  .listen-platforms{
+    --listen-logo-size:clamp(104px,30vw,150px);
+    gap:clamp(16px,5vw,36px);
+    margin-top:28px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .listen-platform{transition:none;}
+  .listen-platform:hover,.listen-platform:focus-visible{transform:none;}
+}
+
 </style>
 <link rel="preload" as="image" href="images/hero-poster.webp" fetchpriority="high">
 </head>
@@ -1070,7 +1127,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
         Tvrdé kytary, syrové texty a energie, která tě smete.
         STÍNOVLAS hraje rock naplno a bez kompromisů.
       </p>
-      <a class="btn" href="https://www.youtube.com/@Kapela_Stinovlas" target="_blank" rel="noopener">Poslouchat</a>
+      <a class="btn" href="#poslech">Poslouchat</a>
     </div>
 
     <a class="debut-single" href="https://distrokid.com/hyperfollow/stnovlas/arodjka" target="_blank" rel="noopener">
@@ -1194,6 +1251,19 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <button class="gallery-next" type="button" aria-label="Další fotografie">&#10095;</button>
 </div>
   <div class="gallery-controls" style="display:none"><button class="gallery-autoplay" id="galleryAutoplay" type="button" aria-pressed="false" hidden>Pozastavit posouvání</button></div>
+</section>
+
+<section class="listen-section" id="poslech" aria-labelledby="poslech-title">
+  <h2 id="poslech-title">Poslouchej Stínovlase</h2>
+  <div class="red-line" aria-hidden="true"></div>
+  <div class="listen-platforms">
+    <a class="listen-platform listen-youtube" href="https://www.youtube.com/@Kapela_Stinovlas" target="_blank" rel="noopener" aria-label="STÍNOVLAS na YouTube – otevře se v nové kartě">
+      <img src="images/youtube.png" width="256" height="256" alt="YouTube" loading="lazy" decoding="async">
+    </a>
+    <a class="listen-platform listen-spotify" href="https://open.spotify.com/artist/6y6kOEx6LlRHYCLPzbndkA" target="_blank" rel="noopener" aria-label="STÍNOVLAS na Spotify – otevře se v nové kartě">
+      <img src="images/spotify.png" width="240" height="256" alt="Spotify" loading="lazy" decoding="async">
+    </a>
+  </div>
 </section>
 <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Fotografie kapely STÍNOVLAS">
   <button class="lightbox-close" type="button" aria-label="Zavřít galerii">&times;</button>
