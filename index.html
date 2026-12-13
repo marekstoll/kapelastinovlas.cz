@@ -1128,6 +1128,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .gallery-prev:disabled,.gallery-next:disabled{opacity:.35;cursor:default;}
 @media(max-width:900px){.gallery-grid{min-height:222px;}}
 
+
+/* Posun řídí galerie; bez souběžného přichytávání a změn scroll anchoringu. */
+.gallery-grid{scroll-snap-type:none;scroll-behavior:auto;overflow-anchor:none;}
+
 </style>
 <link rel="preload" as="image" href="images/hero-poster.webp" fetchpriority="high">
 </head>
@@ -1278,20 +1282,20 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  <div class="gallery-carousel" role="region" aria-roledescription="karusel" aria-label="Galerie kapely STÍNOVLAS">
 <button class="gallery-prev" type="button" aria-label="Předchozí fotografie">&#10094;</button>
 <div class="gallery-grid" aria-label="Fotografie kapely">
-  <img src="images/10-Kapela-Stinovlas.png" data-full="images/10-Kapela-Stinovlas.png" tabindex="0" role="button" aria-label="Otevřít fotografii 1 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 1">
-  <img src="images/11-Tadeas-Chlubna-1.png" data-full="images/11-Tadeas-Chlubna-1.png" tabindex="0" role="button" aria-label="Otevřít fotografii 2 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 2">
-  <img src="images/03-Simon-3.png" data-full="images/03-Simon-3.png" tabindex="0" role="button" aria-label="Otevřít fotografii 3 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 3">
-  <img src="images/06-Mara-portret.png" data-full="images/06-Mara-portret.png" tabindex="0" role="button" aria-label="Otevřít fotografii 4 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 4">
-  <img src="DSC05592.png" data-full="DSC05592.png" tabindex="0" role="button" aria-label="Otevřít fotografii 5 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 5">
-  <img src="DSC05600.png" data-full="DSC05600.png" tabindex="0" role="button" aria-label="Otevřít fotografii 6 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 6">
-  <img src="DSC05622.png" data-full="DSC05622.png" tabindex="0" role="button" aria-label="Otevřít fotografii 7 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 7">
-  <img src="DSC05632.png" data-full="DSC05632.png" tabindex="0" role="button" aria-label="Otevřít fotografii 8 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 8">
-  <img src="DSC05638.png" data-full="DSC05638.png" tabindex="0" role="button" aria-label="Otevřít fotografii 9 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 9">
-  <img src="DSC05649.png" data-full="DSC05649.png" tabindex="0" role="button" aria-label="Otevřít fotografii 10 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 10">
-  <img src="DSC05656.png" data-full="DSC05656.png" tabindex="0" role="button" aria-label="Otevřít fotografii 11 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 11">
-  <img src="DSC06266.png" data-full="DSC06266.png" tabindex="0" role="button" aria-label="Otevřít fotografii 12 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 12">
+  <img src="DSC05649.webp" data-full="DSC05649.png" tabindex="0" role="button" aria-label="Otevřít fotografii 1 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 1">
+  <img src="images/03-Simon-3.png" data-full="images/03-Simon-3.png" tabindex="0" role="button" aria-label="Otevřít fotografii 2 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 2">
+  <img src="DSC05592.webp" data-full="DSC05592.png" tabindex="0" role="button" aria-label="Otevřít fotografii 3 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 3">
+  <img src="images/DSC_2870.jpg" data-full="images/DSC_2870.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 4 z 14" loading="lazy" decoding="async" alt="Kapela STÍNOVLAS s nástroji v podzimním parku">
+  <img src="DSC05632.webp" data-full="DSC05632.png" tabindex="0" role="button" aria-label="Otevřít fotografii 5 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 5">
+  <img src="images/11-Tadeas-Chlubna-1.png" data-full="images/11-Tadeas-Chlubna-1.png" tabindex="0" role="button" aria-label="Otevřít fotografii 6 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 6">
+  <img src="DSC05622.webp" data-full="DSC05622.png" tabindex="0" role="button" aria-label="Otevřít fotografii 7 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 7">
+  <img src="images/10-Kapela-Stinovlas.png" data-full="images/10-Kapela-Stinovlas.png" tabindex="0" role="button" aria-label="Otevřít fotografii 8 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 8">
+  <img src="DSC06266.webp" data-full="DSC06266.png" tabindex="0" role="button" aria-label="Otevřít fotografii 9 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 9">
+  <img src="DSC05656.webp" data-full="DSC05656.png" tabindex="0" role="button" aria-label="Otevřít fotografii 10 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 10">
+  <img src="images/06-Mara-portret.png" data-full="images/06-Mara-portret.png" tabindex="0" role="button" aria-label="Otevřít fotografii 11 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 11">
+  <img src="DSC05638.webp" data-full="DSC05638.png" tabindex="0" role="button" aria-label="Otevřít fotografii 12 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 12">
   <img src="images/kapelastinovlas.png" data-full="images/kapelastinovlas.png" tabindex="0" role="button" aria-label="Otevřít fotografii 13 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 13">
-  <img src="images/DSC_2870.jpg" data-full="images/DSC_2870.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 14 z 14" loading="lazy" decoding="async" alt="Kapela STÍNOVLAS s nástroji v podzimním parku">
+  <img src="DSC05600.webp" data-full="DSC05600.png" tabindex="0" role="button" aria-label="Otevřít fotografii 14 z 14" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 14">
 </div>
 <button class="gallery-next" type="button" aria-label="Další fotografie">&#10095;</button>
 </div>
@@ -1455,7 +1459,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   if (!grid) return;
   // Only the photographs explicitly selected in the HTML may enter the gallery.
   const records = Array.from(grid.querySelectorAll('img')).map(img => ({
-    source: img.dataset.full || img.getAttribute('src'), alt: img.alt, photo: null
+    source: img.getAttribute('src'), full: img.dataset.full || img.getAttribute('src'), alt: img.alt, photo: null
   }));
   grid.replaceChildren();
   const carousel = document.querySelector('.gallery-carousel');
@@ -1471,6 +1475,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   let originals = [], images = [], count = 0, centralStart = 0;
   let slot = 0, imageIndex = 0, opener, previousOverflow = '';
   let positions = [], timer, settleTimer, resizeFrame, rebuildFrame;
+  let lastGridWidth = 0, loadingStarted = false, lightboxRequest = 0;
+  const fullImages = new Map();
   let moving = false, dragging = false, hovered = false;
   let visible = !('IntersectionObserver' in window);
   const modulo = index => count ? ((index % count) + count) % count : 0;
@@ -1495,8 +1501,13 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     return group;
   }
   function queueRebuild() {
-    cancelAnimationFrame(rebuildFrame);
-    rebuildFrame = requestAnimationFrame(rebuild);
+    // Coalesce several image completions and never rebuild mid-animation.
+    if (rebuildFrame) return;
+    rebuildFrame = setTimeout(() => {
+      rebuildFrame = null;
+      if (moving || dragging) { queueRebuild(); return; }
+      rebuild();
+    }, 100);
   }
   function discardPhoto(photo) {
     if (!photo) return;
@@ -1532,6 +1543,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       img.setAttribute('aria-label', `Otevřít fotografii ${index + 1} z ${count}`);
     });
     grid.append(...originals);
+    lastGridWidth = grid.clientWidth;
     const scale = grid.offsetWidth ? grid.getBoundingClientRect().width / grid.offsetWidth : 1;
     const gap = parseFloat(getComputedStyle(grid).columnGap) || 18;
     const cycleWidth = originals.reduce((total, img) => total + img.getBoundingClientRect().width / (scale || 1) + gap, 0);
@@ -1545,7 +1557,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     images.forEach(img => {
       if (img.dataset.clone) {
         const original = originals[Number(img.dataset.galleryIndex)];
-        img.addEventListener('load', queueMeasure);
         img.addEventListener('error', () => discardPhoto(original));
       }
     });
@@ -1567,7 +1578,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   }
   function jumpTo(index) {
     slot = index;
-    if (positions[slot] !== undefined) grid.scrollTo({left: positions[slot], behavior: 'instant'});
+    if (positions[slot] !== undefined && Math.abs(grid.scrollLeft - positions[slot]) > 1) {
+      grid.scrollTo({left: positions[slot], behavior: 'instant'});
+    }
   }
   function measure() {
     if (!count) return;
@@ -1646,22 +1659,58 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       restartTimer();
     }, {threshold: 0.1}).observe(carousel);
   }
-  if ('ResizeObserver' in window) new ResizeObserver(queueRebuild).observe(grid);
-  window.addEventListener('resize', queueRebuild);
+  function resizeGallery() {
+    if (Math.abs(grid.clientWidth - lastGridWidth) > 1) queueRebuild();
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resizeGallery).observe(grid);
+  window.addEventListener('resize', resizeGallery);
 
+  function prepareFull(photo) {
+    const url = photo.dataset.full;
+    if (fullImages.has(url)) return fullImages.get(url);
+    const ready = new Promise(resolve => {
+      const image = new Image();
+      image.decoding = 'async';
+      image.onload = () => {
+        const finish = () => resolve(image);
+        if (image.decode) image.decode().then(finish, finish);
+        else finish();
+      };
+      image.onerror = () => resolve(null);
+      image.src = url;
+    });
+    fullImages.set(url, ready);
+    return ready;
+  }
   function showImage(index) {
     if (!count) return;
     imageIndex = modulo(index);
-    largeImage.hidden = true;
-    largeImage.alt = originals[imageIndex].alt;
-    largeImage.src = originals[imageIndex].dataset.full;
-    if (largeImage.complete && largeImage.naturalWidth > 0) largeImage.hidden = false;
+    const photo = originals[imageIndex];
+    const request = ++lightboxRequest;
+    // The small image is already decoded; keep it visible while the full image loads.
+    largeImage.alt = photo.alt;
+    largeImage.src = photo.src;
+    largeImage.hidden = false;
     restartTimer();
+    prepareFull(photo).then(image => {
+      if (!image || request !== lightboxRequest || !isOpen()) return;
+      largeImage.src = image.src;
+    });
+    const neighbors = [photo, originals[modulo(imageIndex + 1)]];
+    const keep = new Set(neighbors.map(item => item.dataset.full));
+    for (const url of fullImages.keys()) if (!keep.has(url)) fullImages.delete(url);
+    if (count > 1) prepareFull(neighbors[1]);
   }
-  largeImage.addEventListener('load', () => { largeImage.hidden = false; restartTimer(); });
+  largeImage.addEventListener('load', () => { largeImage.hidden = false; });
   largeImage.addEventListener('error', () => {
-    largeImage.hidden = true;
-    discardPhoto(originals[imageIndex]);
+    const photo = originals[imageIndex];
+    if (photo && largeImage.src !== photo.src) {
+      largeImage.src = photo.src;
+      largeImage.hidden = false;
+    } else {
+      largeImage.hidden = true;
+      discardPhoto(photo);
+    }
   });
   function openImage(img) {
     const original = originals[Number(img.dataset.galleryIndex)];
@@ -1674,6 +1723,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     closeButton.focus();
   }
   function closeImage() {
+    lightboxRequest++;
+    fullImages.clear();
     lightbox.classList.remove('is-open');
     document.body.style.overflow = previousOverflow;
     if (opener?.isConnected) opener.focus({preventScroll: true});
@@ -1725,22 +1776,77 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
     photo.onerror = tryNext;
     photo.onload = () => {
       if (!photo.naturalWidth || !photo.naturalHeight) { tryNext(); return; }
-      photo.onload = photo.onerror = null;
-      photo.dataset.full = candidates[attempt - 1];
-      photo.dataset.galleryReady = 'true';
-      record.photo = photo;
-      photo.addEventListener('error', () => discardPhoto(photo));
-      queueRebuild();
+      const loadedSource = candidates[attempt - 1];
+      const accept = () => {
+        photo.onload = photo.onerror = null;
+        photo.dataset.full = record.full === record.source ? loadedSource : record.full;
+        photo.dataset.galleryReady = 'true';
+        // Reserve intrinsic proportions for clones before they enter the DOM.
+        photo.width = photo.naturalWidth;
+        photo.height = photo.naturalHeight;
+        record.photo = photo;
+        photo.addEventListener('error', () => discardPhoto(photo));
+        queueRebuild();
+      };
+      if (photo.decode) photo.decode().then(accept, tryNext);
+      else accept();
     };
     tryNext();
   }
+  function startLoading() {
+    if (loadingStarted) return;
+    loadingStarted = true;
+    records.forEach(loadPhoto);
+  }
   updateButtons();
-  records.forEach(loadPhoto);
+  if ('IntersectionObserver' in window) {
+    const loader = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      loader.disconnect();
+      startLoading();
+    }, {rootMargin: '600px 0px'});
+    loader.observe(carousel);
+  } else startLoading();
 })();
 </script>
 <script src="assets/reveal.js" defer></script>
 
 <script src="assets/consent.js" defer></script>
-<script src="assets/media.js" defer></script>
+<script id="stinovlas-media-script">
+(() => {
+  'use strict';
+  const video = document.querySelector('.hero-video');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let pageLoaded = document.readyState === 'complete';
+  let videoVisible = !('IntersectionObserver' in window);
+  function syncVideo() {
+    if (!video) return;
+    const allowed = pageLoaded && videoVisible && !document.hidden &&
+      !motion.matches && !navigator.connection?.saveData;
+    if (!allowed) { video.pause(); return; }
+    if (!video.getAttribute('src')) video.src = video.dataset.src;
+    if (video.paused) video.play().catch(() => {});
+  }
+  if (video && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      videoVisible = entries[0].isIntersecting;
+      syncVideo();
+    }, {threshold: 0}).observe(video);
+  }
+  window.addEventListener('load', () => { pageLoaded = true; syncVideo(); }, {once: true});
+  document.addEventListener('visibilitychange', syncVideo);
+  motion.addEventListener('change', syncVideo);
+  syncVideo();
+  document.getElementById('playYoutube')?.addEventListener('click', function() {
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/QqBvuIiqPLo?autoplay=1';
+    iframe.title = 'Video z festivalu NÁŘEZÁK FEST';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    this.replaceWith(iframe);
+  }, {once: true});
+})();
+</script>
 </body>
 </html>
