@@ -1467,7 +1467,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   const lightboxPrevious = document.querySelector('.lightbox-prev');
   const lightboxNext = document.querySelector('.lightbox-next');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const INTERVAL = 3000;
+  const INTERVAL = 2000;
   let originals = [], images = [], count = 0, centralStart = 0;
   let slot = 0, imageIndex = 0, opener, previousOverflow = '';
   let positions = [], timer, settleTimer, resizeFrame, rebuildFrame;
