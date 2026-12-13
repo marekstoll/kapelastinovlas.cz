@@ -24,6 +24,15 @@ def main():
         shutil.copy2(ROOT/name, OUT/name)
     for name in ['images','assets']:
         shutil.copytree(ROOT/name, OUT/name)
+    # Also publish images referenced beside index.html (uploaded to the repo root).
+    # Copy only files actually referenced by the page, not unrelated root files.
+    source_html = (ROOT / 'index.html').read_text()
+    root_images = set(re.findall(r'(?:src|data-full)="([^"/]+\.(?:png|jpe?g|webp))"', source_html, re.IGNORECASE))
+    for name in sorted(root_images):
+        source_image = ROOT / name
+        if not source_image.is_file():
+            raise RuntimeError(f'Referenced image is missing from the repository root: {name}')
+        shutil.copy2(source_image, OUT / name)
     for key in ROOT.glob('*.txt'):
         if re.fullmatch(r'[a-f0-9]{32}\.txt',key.name): shutil.copy2(key,OUT/key.name)
     # Preserve an existing custom-domain file if one was added since this package.
