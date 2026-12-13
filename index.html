@@ -1087,6 +1087,16 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   .listen-platform:hover,.listen-platform:focus-visible{transform:none;}
 }
 
+/* Zarovnání na celou fotografii, včetně snímků širších než mobilní displej. */
+.gallery-grid{scroll-snap-type:x mandatory;scroll-padding-inline:2px;}
+.gallery-grid img{
+  max-width:100%;
+  object-fit:contain;
+  scroll-snap-align:start;
+  scroll-snap-stop:always;
+}
+.gallery-grid img:hover{transform:none;}
+
 </style>
 <link rel="preload" as="image" href="images/hero-poster.webp" fetchpriority="high">
 </head>
@@ -1235,18 +1245,19 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  <div class="gallery-carousel" role="region" aria-roledescription="karusel" aria-label="Galerie kapely STÍNOVLAS">
 <button class="gallery-prev" type="button" aria-label="Předchozí fotografie">&#10094;</button>
 <div class="gallery-grid" aria-label="Fotografie kapely">
-  <img src="images/gallery-12.webp" data-full="images/DSC_2344.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 1 z 12" width="1600" height="1068" loading="lazy" decoding="async" alt="Čtyři členové kapely STÍNOVLAS s nástroji ve studiu">
-  <img src="images/gallery-02.webp" data-full="images/DSC06266.JPG" tabindex="0" role="button" aria-label="Otevřít fotografii 2 z 12" width="1692" height="2400" loading="lazy" decoding="async" style="object-position:center center;" alt="STÍNOVLAS při koncertě">
-  <img src="images/gallery-01.webp" data-full="images/stinovlas duo.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 3 z 12" width="1600" height="2400" loading="lazy" decoding="async" style="object-position:center 60%;" alt="Dva členové kapely STÍNOVLAS">
-  <img src="images/gallery-13.webp" data-full="images/DSC_2778.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 4 z 12" width="1068" height="1600" loading="lazy" decoding="async" alt="Kapela STÍNOVLAS s kytarami na světlém pozadí">
-  <img src="images/gallery-05.webp" data-full="images/DSC06306.JPG" tabindex="0" role="button" aria-label="Otevřít fotografii 5 z 12" width="1477" height="2400" loading="lazy" decoding="async" style="object-position:center center;" alt="Živé vystoupení kapely STÍNOVLAS">
-  <img src="images/gallery-03.webp" data-full="images/stinovlas tri.JPG" tabindex="0" role="button" aria-label="Otevřít fotografii 6 z 12" width="1600" height="2400" loading="lazy" decoding="async" style="object-position:center center;" alt="Členové české rockové kapely STÍNOVLAS">
-  <img src="images/gallery-08.webp" data-full="images/IMG_7737.JPG" tabindex="0" role="button" aria-label="Otevřít fotografii 7 z 12" width="1600" height="2400" loading="lazy" decoding="async" style="object-position:center 60%;" alt="STÍNOVLAS na pódiu">
-  <img src="images/gallery-14.webp" data-full="images/DSC_2870.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 8 z 12" width="1600" height="1068" loading="lazy" decoding="async" alt="Kapela STÍNOVLAS s nástroji v podzimním parku">
-  <img src="images/gallery-04.webp" data-full="images/tinovlas jedna.png" tabindex="0" role="button" aria-label="Otevřít fotografii 9 z 12" width="1024" height="1536" loading="lazy" decoding="async" style="object-position:center 35%;" alt="Portrét člena kapely STÍNOVLAS">
-  <img src="images/gallery-07.webp" data-full="images/svatstinovlas siroky dva.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 10 z 12" width="2400" height="1600" loading="lazy" decoding="async" style="object-position:35% center;" alt="Společná fotografie kapely STÍNOVLAS">
-  <img src="images/gallery-15.webp" data-full="images/DSC06245.1.JPG" tabindex="0" role="button" aria-label="Otevřít fotografii 11 z 12" width="824" height="1600" loading="lazy" decoding="async" alt="Kytarista STÍNOVLAS s kytarou nad pódiem">
-  <img src="images/gallery-11.webp" data-full="images/DSC06308.JPG" tabindex="0" role="button" aria-label="Otevřít fotografii 12 z 12" width="1600" height="2400" loading="lazy" decoding="async" style="object-position:center center;" alt="Rocková kapela STÍNOVLAS naživo">
+  <img src="images/10-Kapela-Stinovlas.png" data-full="images/10-Kapela-Stinovlas.png" tabindex="0" role="button" aria-label="Otevřít fotografii 1 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 1">
+  <img src="images/11-Tadeas-Chlubna-1.png" data-full="images/11-Tadeas-Chlubna-1.png" tabindex="0" role="button" aria-label="Otevřít fotografii 2 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 2">
+  <img src="images/03-Simon-3.png" data-full="images/03-Simon-3.png" tabindex="0" role="button" aria-label="Otevřít fotografii 3 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 3">
+  <img src="images/06-Mara-portret.png" data-full="images/06-Mara-portret.png" tabindex="0" role="button" aria-label="Otevřít fotografii 4 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 4">
+  <img src="images/DSC05592.jpg" data-full="images/DSC05592.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 5 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 5">
+  <img src="images/DSC05600.jpg" data-full="images/DSC05600.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 6 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 6">
+  <img src="images/DSC05622.jpg" data-full="images/DSC05622.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 7 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 7">
+  <img src="images/DSC05632.jpg" data-full="images/DSC05632.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 8 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 8">
+  <img src="images/DSC05638.jpg" data-full="images/DSC05638.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 9 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 9">
+  <img src="images/DSC05649.jpg" data-full="images/DSC05649.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 10 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 10">
+  <img src="images/DSC05656.jpg" data-full="images/DSC05656.jpg" tabindex="0" role="button" aria-label="Otevřít fotografii 11 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 11">
+  <img src="images/DSC06266.JPG" data-full="images/DSC06266.JPG" tabindex="0" role="button" aria-label="Otevřít fotografii 12 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 12">
+  <img src="images/kapelastinovlas.png" data-full="images/kapelastinovlas.png" tabindex="0" role="button" aria-label="Otevřít fotografii 13 z 13" loading="lazy" decoding="async" alt="STÍNOVLAS – fotografie 13">
 </div>
 <button class="gallery-next" type="button" aria-label="Další fotografie">&#10095;</button>
 </div>
@@ -1398,7 +1409,200 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
   </div>
 </div>
 
-<script src="assets/gallery.js" defer></script>
+<script id="stinovlas-gallery-script">
+(() => {
+  'use strict';
+  const grid = document.querySelector('.gallery-grid');
+  if (!grid) return;
+  const originals = Array.from(grid.querySelectorAll('img'));
+  const count = originals.length;
+  if (!count) return;
+  const carousel = document.querySelector('.gallery-carousel');
+  const previous = document.querySelector('.gallery-prev');
+  const next = document.querySelector('.gallery-next');
+  const lightbox = document.getElementById('galleryLightbox');
+  const largeImage = document.getElementById('lightboxImage');
+  const closeButton = document.querySelector('.lightbox-close');
+  const lightboxPrevious = document.querySelector('.lightbox-prev');
+  const lightboxNext = document.querySelector('.lightbox-next');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const INTERVAL = 3000;
+  let slot = count, imageIndex = 0, opener, previousOverflow = '';
+  let positions = [], timer, settleTimer, resizeFrame;
+  let moving = false, dragging = false, hovered = false;
+  let visible = !('IntersectionObserver' in window);
+
+  originals.forEach((img, index) => { img.dataset.galleryIndex = String(index); });
+  function copyGroup() {
+    const group = document.createDocumentFragment();
+    originals.forEach(img => {
+      const copy = img.cloneNode(true);
+      copy.dataset.clone = 'true';
+      copy.tabIndex = -1;
+      copy.removeAttribute('role');
+      copy.removeAttribute('aria-label');
+      copy.setAttribute('aria-hidden', 'true');
+      group.appendChild(copy);
+    });
+    return group;
+  }
+  grid.prepend(copyGroup());
+  grid.append(copyGroup());
+  const images = Array.from(grid.querySelectorAll('img'));
+  const modulo = index => ((index % count) + count) % count;
+  const isOpen = () => lightbox.classList.contains('is-open');
+
+  function readPositions() {
+    const rect = grid.getBoundingClientRect();
+    // Convert viewport coordinates to this scroll container's CSS pixels.
+    // This also accounts for the site's 90% desktop zoom.
+    const scale = grid.offsetWidth ? rect.width / grid.offsetWidth : 1;
+    const inset = grid.clientLeft + (parseFloat(getComputedStyle(grid).paddingLeft) || 0);
+    return images.map(img => grid.scrollLeft + (img.getBoundingClientRect().left - rect.left) / (scale || 1) - inset);
+  }
+  function jumpTo(index) {
+    slot = index;
+    grid.scrollTo({left:positions[slot], behavior:'instant'});
+  }
+  function measure() {
+    clearTimeout(settleTimer);
+    positions = readPositions();
+    moving = false;
+    // Keep the selected photograph, never a fraction of the old strip width.
+    jumpTo(count + modulo(slot));
+  }
+  function queueMeasure() {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(measure);
+  }
+  function settle() {
+    if (dragging || !positions.length) return;
+    let nearest = 0;
+    positions.forEach((position, index) => {
+      if (Math.abs(position - grid.scrollLeft) < Math.abs(positions[nearest] - grid.scrollLeft)) nearest = index;
+    });
+    moving = false;
+    slot = nearest;
+    const canonical = count + modulo(slot);
+    if (slot !== canonical || Math.abs(grid.scrollLeft - positions[slot]) > 1) jumpTo(canonical);
+  }
+  function move(direction) {
+    if (count < 2 || moving || dragging) return;
+    settle();
+    slot += direction;
+    moving = !motion.matches;
+    grid.scrollTo({left:positions[slot], behavior:motion.matches ? 'instant' : 'smooth'});
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, motion.matches ? 0 : 900);
+  }
+  function allowed() {
+    return count > 1 && !motion.matches && !document.hidden &&
+      !document.getElementById('cookieOverlay')?.classList.contains('is-visible');
+  }
+  function restartTimer() {
+    clearInterval(timer);
+    if (count < 2 || motion.matches) return;
+    timer = setInterval(() => {
+      if (!allowed()) return;
+      if (isOpen()) {
+        if (largeImage.complete && largeImage.naturalWidth > 0) showImage(imageIndex + 1);
+        return;
+      }
+      const focused = carousel.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+      const current = originals[modulo(slot)];
+      if (visible && !hovered && !dragging && !moving && !focused && current.complete && current.naturalWidth > 0) move(1);
+    }, INTERVAL);
+  }
+  function manualMove(direction) { move(direction); restartTimer(); }
+  previous.addEventListener('click', () => manualMove(-1));
+  next.addEventListener('click', () => manualMove(1));
+  grid.addEventListener('scroll', () => {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 180);
+  }, {passive:true});
+  grid.addEventListener('scrollend', settle);
+  grid.addEventListener('pointerdown', () => { dragging = true; clearInterval(timer); });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 180);
+    restartTimer();
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hovered = true; });
+  carousel.addEventListener('pointerleave', () => { hovered = false; restartTimer(); });
+  carousel.addEventListener('focusout', restartTimer);
+  document.addEventListener('visibilitychange', restartTimer);
+  motion.addEventListener('change', () => { queueMeasure(); restartTimer(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      if (visible) images.forEach(img => { img.loading = 'eager'; });
+      restartTimer();
+    }, {threshold:0.1}).observe(carousel);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(queueMeasure).observe(grid);
+  window.addEventListener('resize', queueMeasure);
+  images.forEach(img => img.addEventListener('load', () => {
+    queueMeasure();
+    if (Number(img.dataset.galleryIndex) === modulo(slot)) restartTimer();
+  }));
+  measure();
+  restartTimer();
+
+  function showImage(index) {
+    imageIndex = modulo(index);
+    largeImage.src = originals[imageIndex].dataset.full || originals[imageIndex].src;
+    largeImage.alt = originals[imageIndex].alt;
+    restartTimer();
+  }
+  largeImage.addEventListener('load', restartTimer);
+  function openImage(img) {
+    opener = originals[Number(img.dataset.galleryIndex)];
+    previousOverflow = document.body.style.overflow;
+    lightbox.classList.add('is-open');
+    showImage(Number(img.dataset.galleryIndex));
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  }
+  function closeImage() {
+    lightbox.classList.remove('is-open');
+    document.body.style.overflow = previousOverflow;
+    opener?.focus({preventScroll:true});
+    restartTimer();
+  }
+  grid.addEventListener('click', event => {
+    const img = event.target.closest('img[data-gallery-index]');
+    if (img) openImage(img);
+  });
+  grid.addEventListener('keydown', event => {
+    const img = event.target.closest('img[data-gallery-index]');
+    if (img && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openImage(img); }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault(); manualMove(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  });
+  closeButton.addEventListener('click', closeImage);
+  lightboxPrevious.addEventListener('click', () => showImage(imageIndex - 1));
+  lightboxNext.addEventListener('click', () => showImage(imageIndex + 1));
+  lightbox.addEventListener('click', event => { if (event.target === lightbox) closeImage(); });
+  document.addEventListener('keydown', event => {
+    if (!isOpen()) return;
+    if (event.key === 'Escape') { event.preventDefault(); closeImage(); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showImage(imageIndex - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showImage(imageIndex + 1); }
+    if (event.key === 'Tab') {
+      const buttons = [closeButton, lightboxPrevious, lightboxNext];
+      const index = buttons.indexOf(document.activeElement);
+      event.preventDefault();
+      buttons[(index + (event.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
+    }
+  });
+})();
+
+</script>
 <script src="assets/reveal.js" defer></script>
 
 <script src="assets/consent.js" defer></script>
