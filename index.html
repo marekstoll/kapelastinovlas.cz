@@ -389,82 +389,6 @@ h1,h2,h3,.btn{
 
 .btn:hover{background:#ff1515}
 
-/* DEBUTOVÝ SINGL: right of the introduction on desktop, below it on mobile. */
-.debut-single{
-  display:block;
-  position:relative;
-  isolation:isolate;
-  z-index:3;
-  width:min(270px,calc(100% - 48px));
-  margin:68px auto 0;
-  padding:22px 14px;
-  color:#fff5ee;
-  font-family:'Anton',sans-serif;
-  text-transform:uppercase;
-  text-align:center;
-  letter-spacing:2px;
-  line-height:1.15;
-  transform:rotate(-5deg);
-  text-shadow:0 2px 0 #380000,0 0 14px rgba(255,45,20,.75),0 0 40px rgba(212,0,0,.6);
-  transition:color .2s ease,text-shadow .2s ease;
-}
-
-.debut-single::before{
-  content:"";
-  position:absolute;
-  inset:-25px -18px;
-  z-index:-1;
-  pointer-events:none;
-  background:radial-gradient(ellipse,rgba(212,0,0,.3),transparent 68%);
-  animation:debut-glow 3.2s ease-in-out infinite alternate;
-}
-
-.debut-single::after{
-  content:"";
-  display:block;
-  width:78%;
-  height:6px;
-  margin:14px auto 0;
-  background:#e00000;
-  box-shadow:0 0 16px rgba(255,0,0,.7);
-  clip-path:polygon(5% 0,100% 20%,94% 100%,0 75%);
-}
-
-.debut-single-label{display:block;font-size:32px;white-space:nowrap;}
-.debut-single-title{display:block;font-size:72px;color:#ff352c;letter-spacing:5px;}
-/* Bílý podklad kopíruje obrysy písmen; červená výplň zůstává nahoře. */
-.debut-single-label,
-.debut-single-title{
-  -webkit-text-stroke-color:rgba(255,255,255,.5);
-  paint-order:stroke fill;
-}
-.debut-single-label{-webkit-text-stroke-width:4px;}
-.debut-single-title{-webkit-text-stroke-width:6px;}
-
-.debut-single:hover,.debut-single:focus-visible{
-  color:#fff;
-  text-shadow:0 2px 0 #380000,0 0 18px #ff2d14,0 0 48px rgba(212,0,0,.85);
-}
-
-@keyframes debut-glow{from{opacity:.5}to{opacity:1}}
-
-@media(min-width:1200px){
-  .debut-single{
-    position:absolute;
-    right:clamp(24px,4vw,86px);
-    bottom:58px;
-    width:clamp(190px,16vw,270px);
-    margin:0;
-  }
-  .debut-single-label{font-size:clamp(26px,2.1vw,36px);}
-  .debut-single-title{font-size:clamp(56px,4.5vw,80px);}
-}
-
-@media(prefers-reduced-motion:reduce){
-  .debut-single{transition:none;}
-  .debut-single::before{animation:none;}
-}
-
 /* OBSAH */
 section{
   max-width:1180px;
@@ -1205,11 +1129,6 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
       </p>
       <a class="btn" href="#poslech">Poslouchat</a>
     </div>
-
-    <a class="debut-single" href="https://distrokid.com/hyperfollow/stnovlas/arodjka" target="_blank" rel="noopener">
-      <span class="debut-single-label">DEBUTOVÝ</span>
-      <span class="debut-single-title">SINGL</span>
-    </a>
 
   </div>
 </main>
